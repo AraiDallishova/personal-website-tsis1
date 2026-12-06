@@ -1,6 +1,6 @@
 {
   "browser": "Google Chrome 158.0.8127.88 (headless, Playwright)",
-  "date": "2026-12-06 18:02",
+  "date": "2026-12-06 18:08",
   "passed": 20,
   "total": 20,
   "tests": [
@@ -48,7 +48,7 @@
         "AC-07"
       ],
       "result": "PASS",
-      "detail": "504 strings checked; problems=none"
+      "detail": "537 strings checked; problems=none"
     },
     {
       "id": "T06",
@@ -122,7 +122,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "28 requests, failed=[], external=[], weight=498 KB, load=677 ms (local)"
+      "detail": "28 requests, failed=[], external=[], weight=500 KB, load=733 ms (local)"
     },
     {
       "id": "T14",
@@ -182,13 +182,13 @@
     },
     {
       "id": "T20",
-      "name": "Prev/next buttons, dots, deep links (#section), browser Back, focus management, translated labels",
+      "name": "Quick-topic chips jump straight to the information; deep links (#t-books), browser Back, focus, translated chips",
       "ac": [
         "AC-02",
         "AC-04"
       ],
       "result": "PASS",
-      "detail": "deep link #journey=ok; labels=ok; next=ok; prev=ok; dot=ok; browser back=ok; focus moves to heading=ok; labels follow language=ok"
+      "detail": "13 topic chips, all targets exist=ok; each chip opens its section and scrolls to the info=ok; deep link #t-books=ok; focus moves to heading=ok; browser back=ok; chips follow language=ok"
     }
   ]
 }

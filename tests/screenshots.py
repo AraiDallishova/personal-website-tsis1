@@ -49,6 +49,10 @@ async def main():
         async def copy(p):
             await p.evaluate("location.hash = 'contact'"); await p.wait_for_timeout(900); await p.click("#copy-email")
         await shot(b, "copy_feedback_kk", 1440, 900, "kk", action=copy, element=".contact-cards")
+        async def chip(p):
+            await p.click(".topics a[href='#t-books']"); await p.wait_for_timeout(1400)
+        await shot(b, "topic_jump_books_ru", 1440, 900, "ru", action=chip)
+        await shot(b, "topic_jump_books_kk_mobile", 390, 844, "kk", action=chip, scale=2)
         async def nf(p):
             await p.goto(f"{BASE}/404.html?lang=ru"); await p.wait_for_load_state("networkidle")
         await shot(b, "page_404_ru", 1280, 720, "ru", action=nf)

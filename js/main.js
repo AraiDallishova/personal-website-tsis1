@@ -63,7 +63,6 @@
     });
 
     syncMenuLabel();
-    if (typeof updatePagerLabels === "function") updatePagerLabels();
     if (persist) store(lang);
   }
 
@@ -111,27 +110,8 @@
   /* ---------- section switcher: one section at a time ---------- */
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
   var ids = sections.map(function (s) { return s.id; });
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a[href^='#'], .pg-dots a"));
-  var pager = document.getElementById("pager");
-  var prevLink = document.getElementById("pg-prev");
-  var nextLink = document.getElementById("pg-next");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a[href^='#']"));
   var currentId = null;
-
-  function navName(id) { return t("nav." + id) || ""; }
-
-  function updatePagerLabels() {
-    if (!currentId) return;
-    var i = ids.indexOf(currentId);
-    var prev = ids[i - 1], next = ids[i + 1];
-    if (prevLink) {
-      prevLink.hidden = !prev;
-      if (prev) { prevLink.setAttribute("href", "#" + prev); document.getElementById("pg-prev-name").textContent = navName(prev); }
-    }
-    if (nextLink) {
-      nextLink.hidden = !next;
-      if (next) { nextLink.setAttribute("href", "#" + next); document.getElementById("pg-next-name").textContent = navName(next); }
-    }
-  }
 
   function showSection(id, moveFocus) {
     if (ids.indexOf(id) === -1) id = ids[0];
@@ -147,7 +127,6 @@
       a.classList.toggle("is-active", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    updatePagerLabels();
     if (!changed) return;
     var current = document.getElementById(id);
     current.querySelectorAll(".reveal").forEach(function (el, i) {
@@ -155,21 +134,59 @@
       el.style.transitionDelay = Math.min(i * 70, 560) + "ms";
       window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { el.classList.add("is-visible"); }); });
     });
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (moveFocus) {
       var heading = current.querySelector("h2") || current.querySelector(".hero-title");
       if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
     }
   }
 
+  var topicLinks = Array.prototype.slice.call(document.querySelectorAll(".topics a"));
+  var flashTimer;
+
+  function goToTopic(target) {
+    var section = target.closest("main > section[id]");
+    if (!section) return false;
+    showSection(section.id, false);
+    topicLinks.forEach(function (a) {
+      var on = a.getAttribute("href") === "#" + target.id;
+      a.classList.toggle("is-active", on);
+      if (on) { a.setAttribute("aria-current", "location"); a.scrollIntoView({ block: "nearest", inline: "center" }); }
+      else a.removeAttribute("aria-current");
+    });
+    target.classList.add("is-visible");
+    window.requestAnimationFrame(function () {
+      target.scrollIntoView({ block: "start" });
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      target.classList.remove("is-flash");
+      void target.offsetWidth;
+      target.classList.add("is-flash");
+      window.clearTimeout(flashTimer);
+      flashTimer = window.setTimeout(function () { target.classList.remove("is-flash"); }, 1600);
+    });
+    return true;
+  }
+
+  function route(hash, initial) {
+    if (ids.indexOf(hash) !== -1) {
+      topicLinks.forEach(function (a) { a.classList.remove("is-active"); a.removeAttribute("aria-current"); });
+      showSection(hash, !initial);
+      return;
+    }
+    var target = hash && document.getElementById(hash);
+    if (target && goToTopic(target)) return;
+    if (initial) showSection(ids[0], false);
+  }
+
   if (sections.length) {
     root.classList.add("pages");
-    if (pager) pager.hidden = false;
-    var first = window.location.hash.slice(1);
-    showSection(ids.indexOf(first) !== -1 ? first : ids[0], false);
-    window.addEventListener("hashchange", function () {
-      var id = window.location.hash.slice(1);
-      if (ids.indexOf(id) !== -1) showSection(id, true);
+    route(window.location.hash.slice(1), true);
+    window.addEventListener("hashchange", function () { route(window.location.hash.slice(1), false); });
+    topicLinks.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (a.getAttribute("href") === window.location.hash) { e.preventDefault(); route(window.location.hash.slice(1), false); }
+      });
     });
   }
 

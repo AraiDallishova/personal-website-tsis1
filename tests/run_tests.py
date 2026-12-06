@@ -374,31 +374,38 @@ async def t19_meta(browser, base):
     await ctx.close()
 
 
-async def t20_pager(browser, base):
+async def t20_topics(browser, base):
     ctx, page, _ = await new_page(browser, base, lang="en")
     steps = []
-    await page.goto(base + "/?lang=en#journey")
-    await page.wait_for_timeout(200)
+    chips = await page.eval_on_selector_all(".topics a", "els => els.map(e => e.getAttribute('href'))")
+    missing = [c for c in chips if await page.locator(c).count() != 1]
+    steps.append((f"{len(chips)} topic chips, all targets exist", len(chips) == 13 and not missing))
+    wrong = []
+    for c in chips:
+        await page.click(f".topics a[href='{c}']")
+        await page.wait_for_timeout(120)
+        await wait_scroll_settled(page)
+        info = await page.evaluate("""sel => { const el = document.querySelector(sel), sec = el.closest('main > section');
+            const top = el.getBoundingClientRect().top, vis = [...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id);
+            const maxScroll = document.documentElement.scrollHeight - innerHeight;
+            return {sec: sec.id, vis, top, atBottom: scrollY >= maxScroll - 2,
+                    cur: document.querySelector('.topics a[aria-current]')?.getAttribute('href')}; }""", c)
+        if info["vis"] != [info["sec"]] or info["cur"] != c or not (info["top"] < 200 or info["atBottom"]) or info["top"] < 0:
+            wrong.append(f"{c}:{info}")
+    steps.append(("each chip opens its section and scrolls to the info", not wrong))
+    await page.goto(base + "/?lang=en#t-books"); await page.wait_for_timeout(300)
     vis = await page.evaluate("[...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id)")
-    steps.append(("deep link #journey", vis == ["journey"]))
-    prev_name = await page.text_content("#pg-prev-name"); next_name = await page.text_content("#pg-next-name")
-    steps.append(("labels", prev_name == I18N["en"]["nav.interests"] and next_name == I18N["en"]["nav.experience"]))
-    await page.click("#pg-next"); await page.wait_for_timeout(150)
-    steps.append(("next", page.url.endswith("#experience")))
-    await page.click("#pg-prev"); await page.wait_for_timeout(150)
-    steps.append(("prev", page.url.endswith("#journey")))
-    await page.click(".pg-dots a[href='#contact']"); await page.wait_for_timeout(150)
-    steps.append(("dot", page.url.endswith("#contact") and await page.is_hidden("#pg-next")))
-    await page.go_back(); await page.wait_for_timeout(200)
+    steps.append(("deep link #t-books", vis == ["interests"]))
+    await page.click(".main-nav a[href='#journey']"); await page.wait_for_timeout(200)
+    steps.append(("focus moves to heading", await page.evaluate("document.activeElement.tagName") == "H2"))
+    await page.go_back(); await page.wait_for_timeout(300)
     vis = await page.evaluate("[...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id)")
-    steps.append(("browser back", vis == ["journey"]))
-    focused = await page.evaluate("document.activeElement.tagName")
-    steps.append(("focus moves to heading", focused == "H2"))
+    steps.append(("browser back", vis == ["interests"]))
     await page.click(".lang-switch button[data-lang='kk']")
-    steps.append(("labels follow language", await page.text_content("#pg-next-name") == I18N["kk"]["nav.experience"]))
+    steps.append(("chips follow language", await page.text_content(".topics a[href='#t-books']") == I18N["kk"]["topics.books"]))
     ok = all(v for _, v in steps)
-    record("T20", "Prev/next buttons, dots, deep links (#section), browser Back, focus management, translated labels", ["AC-02", "AC-04"], ok,
-           "; ".join(f"{n}={'ok' if v else 'BAD'}" for n, v in steps))
+    record("T20", "Quick-topic chips jump straight to the information; deep links (#t-books), browser Back, focus, translated chips", ["AC-02", "AC-04"], ok,
+           "; ".join(f"{n}={'ok' if v else 'BAD'}" for n, v in steps) + (f" | {wrong[:2]}" if wrong else ""))
     await ctx.close()
 
 
@@ -419,7 +426,7 @@ async def main():
         t17_static_security()
         await t18_xss(browser, args.base)
         await t19_meta(browser, args.base)
-        await t20_pager(browser, args.base)
+        await t20_topics(browser, args.base)
         await browser.close()
     results.sort(key=lambda r: r["id"])
     passed = sum(r["result"] == "PASS" for r in results)

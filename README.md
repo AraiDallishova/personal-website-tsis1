@@ -19,7 +19,7 @@ Three languages: **Kazakh (default), Russian, English**. Static site — HTML, C
 | 6 | How I built this site — stages, first prompt, tools, verification | `#process` |
 | 7 | Contact — e-mail (copy), Instagram, GitHub, privacy statement | `#contact` |
 
-Topic buttons in the header open one section at a time (with ← / → and dots at the bottom, deep links like `#interests`, browser Back works). Without JavaScript all sections are shown on one long page.
+Section buttons in the header open one section at a time; a second row of 13 quick-topic buttons (Abai’s words, character, books, achievements, curator, e-mail …) jumps straight to that information. Deep links like `#interests` or `#t-books` and the browser Back button work. Without JavaScript all sections are shown on one long page.
 
 ## Project structure
 

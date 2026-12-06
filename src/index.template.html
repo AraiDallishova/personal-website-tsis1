@@ -53,6 +53,26 @@
         </button>
       </div>
     </div>
+    <nav class="topics" data-i18n-attr="aria-label:topics.label" aria-label="{{topics.label}}">
+      <div class="topics-inner">
+        <span class="topics-label" data-i18n="topics.label">{{topics.label}}</span>
+        <ul>
+          <li><a href="#t-quote" data-i18n="topics.quote">{{topics.quote}}</a></li>
+          <li><a href="#t-character" data-i18n="topics.character">{{topics.character}}</a></li>
+          <li><a href="#t-inspiration" data-i18n="topics.inspiration">{{topics.inspiration}}</a></li>
+          <li><a href="#t-hobbies" data-i18n="topics.hobbies">{{topics.hobbies}}</a></li>
+          <li><a href="#t-books" data-i18n="topics.books">{{topics.books}}</a></li>
+          <li><a href="#t-school" data-i18n="topics.school">{{topics.school}}</a></li>
+          <li><a href="#t-achievements" data-i18n="topics.achievements">{{topics.achievements}}</a></li>
+          <li><a href="#t-plans" data-i18n="topics.plans">{{topics.plans}}</a></li>
+          <li><a href="#t-curator" data-i18n="topics.curator">{{topics.curator}}</a></li>
+          <li><a href="#t-activities" data-i18n="topics.activities">{{topics.activities}}</a></li>
+          <li><a href="#t-prompt" data-i18n="topics.prompt">{{topics.prompt}}</a></li>
+          <li><a href="#t-email" data-i18n="topics.email">{{topics.email}}</a></li>
+          <li><a href="#t-privacy" data-i18n="topics.privacy">{{topics.privacy}}</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -91,7 +111,7 @@
       </div>
 
       <div class="container">
-        <figure class="quote-card reveal">
+        <figure class="quote-card reveal" id="t-quote">
           <figcaption class="quote-label" data-i18n="quote.label">{{quote.label}}</figcaption>
           <blockquote>
             <p class="quote-original" lang="kk">Ақыл, қайрат, жүректі бірдей ұста,<br>Сонда толық адам боласың елден бөлек.</p>
@@ -118,14 +138,14 @@
             <p class="big" data-i18n="about.p1">{{about.p1}}</p>
             <p data-i18n="about.p2">{{about.p2}}</p>
           </div>
-          <ul class="traits reveal">
+          <ul class="traits reveal" id="t-character">
             <li class="trait"><span class="trait-dot dot-mind" aria-hidden="true"></span><h3 data-i18n="trait1.title">{{trait1.title}}</h3><p data-i18n="trait1.text">{{trait1.text}}</p></li>
             <li class="trait"><span class="trait-dot dot-will" aria-hidden="true"></span><h3 data-i18n="trait2.title">{{trait2.title}}</h3><p data-i18n="trait2.text">{{trait2.text}}</p></li>
             <li class="trait"><span class="trait-dot dot-heart" aria-hidden="true"></span><h3 data-i18n="trait3.title">{{trait3.title}}</h3><p data-i18n="trait3.text">{{trait3.text}}</p></li>
           </ul>
         </div>
 
-        <div class="inspire reveal">
+        <div class="inspire reveal" id="t-inspiration">
           <h3 class="sub-title" data-i18n="insp.title">{{insp.title}}</h3>
           <p class="sub-lead" data-i18n="insp.lead">{{insp.lead}}</p>
           <ol class="inspire-list">
@@ -147,7 +167,7 @@
           <h2 id="int-title" data-i18n="int.title">{{int.title}}</h2>
           <p class="section-lead" data-i18n="int.lead">{{int.lead}}</p>
         </header>
-        <div class="interest-grid">
+        <div class="interest-grid" id="t-hobbies">
           <article class="interest reveal">
             <div class="interest-art art-photo"><img src="assets/img/stage.jpg" width="567" height="423" loading="lazy" decoding="async" alt="{{img.stage}}" data-i18n-attr="alt:img.stage"></div>
             <p class="tag" data-i18n="int1.tag">{{int1.tag}}</p>
@@ -200,7 +220,7 @@
             <p data-i18n="int6.text">{{int6.text}}</p>
           </article>
         </div>
-        <div class="shelf-wrap reveal">
+        <div class="shelf-wrap reveal" id="t-books">
           <h3 class="sub-title" data-i18n="books.title">{{books.title}}</h3>
           <p class="sub-lead" data-i18n="books.lead">{{books.lead}}</p>
           <ul class="shelf">
@@ -221,14 +241,14 @@
           <h2 id="jr-title" data-i18n="jr.title">{{jr.title}}</h2>
         </header>
         <div class="journey-grid">
-          <ol class="timeline">
+          <ol class="timeline" id="t-school">
             <li class="reveal"><p class="when" data-i18n="jr1.when">{{jr1.when}}</p><h3 data-i18n="jr1.title">{{jr1.title}}</h3><p data-i18n="jr1.text">{{jr1.text}}</p></li>
             <li class="reveal"><p class="when" data-i18n="jr2.when">{{jr2.when}}</p><h3 data-i18n="jr2.title">{{jr2.title}}</h3><p data-i18n="jr2.text">{{jr2.text}}</p></li>
             <li class="reveal"><p class="when" data-i18n="jr3.when">{{jr3.when}}</p><h3 data-i18n="jr3.title">{{jr3.title}}</h3><p data-i18n="jr3.text">{{jr3.text}}</p></li>
             <li class="reveal is-now"><p class="when" data-i18n="jr4.when">{{jr4.when}}</p><h3 data-i18n="jr4.title">{{jr4.title}}</h3><p data-i18n="jr4.text">{{jr4.text}}</p></li>
-            <li class="reveal is-future"><p class="when" data-i18n="jr5.when">{{jr5.when}}</p><h3 data-i18n="jr5.title">{{jr5.title}}</h3><p data-i18n="jr5.text">{{jr5.text}}</p></li>
+            <li class="reveal is-future" id="t-plans"><p class="when" data-i18n="jr5.when">{{jr5.when}}</p><h3 data-i18n="jr5.title">{{jr5.title}}</h3><p data-i18n="jr5.text">{{jr5.text}}</p></li>
           </ol>
-          <aside class="achievements reveal" aria-labelledby="ach-title">
+          <aside class="achievements reveal" id="t-achievements" aria-labelledby="ach-title">
             <img class="ach-photo" src="assets/img/medals.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{img.medals}}" data-i18n-attr="alt:img.medals">
             <h3 id="ach-title" data-i18n="ach.title">{{ach.title}}</h3>
             <ul>
@@ -250,7 +270,7 @@
           <p class="kicker" data-i18n="exp.kicker">{{exp.kicker}}</p>
           <h2 id="exp-title" data-i18n="exp.title">{{exp.title}}</h2>
         </header>
-        <article class="exp-card reveal">
+        <article class="exp-card reveal" id="t-curator">
           <div class="exp-meta">
             <p class="exp-role" data-i18n="exp.role">{{exp.role}}</p>
             <p class="exp-org" data-i18n="exp.org">{{exp.org}}</p>
@@ -268,7 +288,7 @@
             </ul>
           </div>
         </article>
-        <article class="extra-card reveal">
+        <article class="extra-card reveal" id="t-activities">
           <h3 data-i18n="extra.title">{{extra.title}}</h3>
           <p data-i18n="extra.text">{{extra.text}}</p>
         </article>
@@ -291,7 +311,7 @@
           <li class="stage reveal"><span class="stage-n">05</span><h3 data-i18n="pr.s5.t">{{pr.s5.t}}</h3><p data-i18n="pr.s5.d">{{pr.s5.d}}</p></li>
         </ol>
         <div class="process-details">
-          <details class="reveal" open>
+          <details class="reveal" id="t-prompt" open>
             <summary data-i18n="pr.prompt.t">{{pr.prompt.t}}</summary>
             <p class="prompt" data-i18n="pr.prompt.d">{{pr.prompt.d}}</p>
           </details>
@@ -317,7 +337,7 @@
           <h2 id="ct-title" data-i18n="ct.title">{{ct.title}}</h2>
           <p class="section-lead" data-i18n="ct.lead">{{ct.lead}}</p>
         </header>
-        <div class="contact-cards reveal">
+        <div class="contact-cards reveal" id="t-email">
           <div class="contact-card">
             <p class="c-label" data-i18n="ct.email">{{ct.email}}</p>
             <a class="c-value" id="email-link" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
@@ -337,27 +357,12 @@
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <aside class="privacy reveal" aria-labelledby="privacy-title">
+        <aside class="privacy reveal" id="t-privacy" aria-labelledby="privacy-title">
           <h3 id="privacy-title" data-i18n="privacy.title">{{privacy.title}}</h3>
           <p data-i18n="privacy.text">{{privacy.text}}</p>
         </aside>
       </div>
     </section>
-    <nav class="pager" id="pager" data-i18n-attr="aria-label:pager.label" aria-label="{{pager.label}}" hidden>
-      <div class="container pager-inner">
-        <a class="pg pg-prev" id="pg-prev" href="#home"><span class="pg-dir">← <span data-i18n="pager.prev">{{pager.prev}}</span></span><span class="pg-name" id="pg-prev-name"></span></a>
-        <ol class="pg-dots">
-          <li><a href="#home" data-i18n-attr="aria-label:nav.home" aria-label="{{nav.home}}"></a></li>
-          <li><a href="#about" data-i18n-attr="aria-label:nav.about" aria-label="{{nav.about}}"></a></li>
-          <li><a href="#interests" data-i18n-attr="aria-label:nav.interests" aria-label="{{nav.interests}}"></a></li>
-          <li><a href="#journey" data-i18n-attr="aria-label:nav.journey" aria-label="{{nav.journey}}"></a></li>
-          <li><a href="#experience" data-i18n-attr="aria-label:nav.experience" aria-label="{{nav.experience}}"></a></li>
-          <li><a href="#process" data-i18n-attr="aria-label:nav.process" aria-label="{{nav.process}}"></a></li>
-          <li><a href="#contact" data-i18n-attr="aria-label:nav.contact" aria-label="{{nav.contact}}"></a></li>
-        </ol>
-        <a class="pg pg-next" id="pg-next" href="#about"><span class="pg-dir"><span data-i18n="pager.next">{{pager.next}}</span> →</span><span class="pg-name" id="pg-next-name"></span></a>
-      </div>
-    </nav>
   </main>
 
   <footer class="site-footer">

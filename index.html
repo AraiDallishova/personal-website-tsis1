@@ -53,6 +53,26 @@
         </button>
       </div>
     </div>
+    <nav class="topics" data-i18n-attr="aria-label:topics.label" aria-label="Тез өту">
+      <div class="topics-inner">
+        <span class="topics-label" data-i18n="topics.label">Тез өту</span>
+        <ul>
+          <li><a href="#t-quote" data-i18n="topics.quote">Абай сөзі</a></li>
+          <li><a href="#t-character" data-i18n="topics.character">Мінезім</a></li>
+          <li><a href="#t-inspiration" data-i18n="topics.inspiration">Шабыт</a></li>
+          <li><a href="#t-hobbies" data-i18n="topics.hobbies">Хоббилер</a></li>
+          <li><a href="#t-books" data-i18n="topics.books">Кітаптар</a></li>
+          <li><a href="#t-school" data-i18n="topics.school">Оқу жолы</a></li>
+          <li><a href="#t-achievements" data-i18n="topics.achievements">Жетістіктер</a></li>
+          <li><a href="#t-plans" data-i18n="topics.plans">Жоспарлар</a></li>
+          <li><a href="#t-curator" data-i18n="topics.curator">Кураторлық</a></li>
+          <li><a href="#t-activities" data-i18n="topics.activities">Белсенділік</a></li>
+          <li><a href="#t-prompt" data-i18n="topics.prompt">Промпт</a></li>
+          <li><a href="#t-email" data-i18n="topics.email">Пошта</a></li>
+          <li><a href="#t-privacy" data-i18n="topics.privacy">Құпиялылық</a></li>
+        </ul>
+      </div>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
@@ -91,7 +111,7 @@
       </div>
 
       <div class="container">
-        <figure class="quote-card reveal">
+        <figure class="quote-card reveal" id="t-quote">
           <figcaption class="quote-label" data-i18n="quote.label">Мені сипаттайтын сөз</figcaption>
           <blockquote>
             <p class="quote-original" lang="kk">Ақыл, қайрат, жүректі бірдей ұста,<br>Сонда толық адам боласың елден бөлек.</p>
@@ -118,14 +138,14 @@
             <p class="big" data-i18n="about.p1">Мен — сабырлы адаммын. Шулы ортадан гөрі тыныштықты жақсы көремін; тек жаныма жақын адамдар қасымда болса ғана шу мен үшін қуанышқа айналады.</p>
             <p data-i18n="about.p2">Өзім туралы айтқаннан гөрі әңгімелесушімді тыңдағанды ұнатамын: оның сөзіне мән беріп, ойын түсінуге тырысамын. Көмек керек адамға әрдайым қол ұшын беруге дайынмын.</p>
           </div>
-          <ul class="traits reveal">
+          <ul class="traits reveal" id="t-character">
             <li class="trait"><span class="trait-dot dot-mind" aria-hidden="true"></span><h3 data-i18n="trait1.title">Сабырлылық</h3><p data-i18n="trait1.text">Тыныштықта ойым анық, шешімім нық болады.</p></li>
             <li class="trait"><span class="trait-dot dot-will" aria-hidden="true"></span><h3 data-i18n="trait2.title">Тыңдай білу</h3><p data-i18n="trait2.text">Адамды тыңдап, сөзінің астарын талдауды ұнатамын.</p></li>
             <li class="trait"><span class="trait-dot dot-heart" aria-hidden="true"></span><h3 data-i18n="trait3.title">Көмекке дайындық</h3><p data-i18n="trait3.text">Біреуге қиын болса, жанынан табыламын.</p></li>
           </ul>
         </div>
 
-        <div class="inspire reveal">
+        <div class="inspire reveal" id="t-inspiration">
           <h3 class="sub-title" data-i18n="insp.title">Мені не шабыттандырады</h3>
           <p class="sub-lead" data-i18n="insp.lead">Табысқа еңбекқорлығы мен табандылығы арқылы жеткен адамдар. Олардың жолы құлау — соңы емес, жалғасы екенін көрсетеді.</p>
           <ol class="inspire-list">
@@ -147,7 +167,7 @@
           <h2 id="int-title" data-i18n="int.title">Жүрегім жақын тұратын нәрселер</h2>
           <p class="section-lead" data-i18n="int.lead">Өзіммен өткізген уақыт мені тыныштандырып, шабыт береді. Міне, өмірімді жарқын ететін нәрселер.</p>
         </header>
-        <div class="interest-grid">
+        <div class="interest-grid" id="t-hobbies">
           <article class="interest reveal">
             <div class="interest-art art-photo"><img src="assets/img/stage.jpg" width="567" height="423" loading="lazy" decoding="async" alt="«Мистер және Мисс ҚБТУ» сахнасындағы би нөмірі" data-i18n-attr="alt:img.stage"></div>
             <p class="tag" data-i18n="int1.tag">Балалық шақтан бері</p>
@@ -200,7 +220,7 @@
             <p data-i18n="int6.text">Ас үйде уақыт өткізгенді жақсы көремін, әсіресе пісірілген тағамдарды: бәліштер, рогаликтер, қытырлақ тауық. Жақындарымның дастарханнан риза болып тұрғанын көру — мен үшін үлкен қуаныш.</p>
           </article>
         </div>
-        <div class="shelf-wrap reveal">
+        <div class="shelf-wrap reveal" id="t-books">
           <h3 class="sub-title" data-i18n="books.title">Менің кітап сөрем</h3>
           <p class="sub-lead" data-i18n="books.lead">Оқып шыққан әрі жүрегімде із қалдырған кітаптар.</p>
           <ul class="shelf">
@@ -221,14 +241,14 @@
           <h2 id="jr-title" data-i18n="jr.title">Мектептен — жасанды интеллектке дейін</h2>
         </header>
         <div class="journey-grid">
-          <ol class="timeline">
+          <ol class="timeline" id="t-school">
             <li class="reveal"><p class="when" data-i18n="jr1.when">Мектеп жылдары</p><h3 data-i18n="jr1.title">Білім мен сахна қатар жүрді</h3><p data-i18n="jr1.text">Математика және қазақ тілі бойынша «Кенгуру» мен «Ақбота» байқауларына қатыстым. 9-сыныпты үздік аттестатпен бітірдім.</p></li>
             <li class="reveal"><p class="when" data-i18n="jr2.when">Түлек жылы</p><h3 data-i18n="jr2.title">«Алтын белгі» және жоғары ҰБТ</h3><p data-i18n="jr2.text">Мектепті «Алтын белгімен» аяқтап, ҰБТ-дан жоғары балл жинадым. Оған ARYSTAN OFFLINE ACADEMY курсындағы дайындық көп көмектесті.</p></li>
             <li class="reveal"><p class="when" data-i18n="jr3.when">2024</p><h3 data-i18n="jr3.title">ҚБТУ — Ақпараттық жүйелер</h3><p data-i18n="jr3.text">Еліміздегі ең үздік техникалық университеттердің біріне — ҚБТУ-дың Ақпараттық технологиялар және инженерия мектебіне (SITE) түстім.</p></li>
             <li class="reveal is-now"><p class="when" data-i18n="jr4.when">Қазір</p><h3 data-i18n="jr4.title">Не үйреніп жатырмын</h3><p data-i18n="jr4.text">Software Engineering курсында талаптарды жазуды, жобалауды, тестілеуді және іске қосуды үйреніп жатырмын — осы сайт соның нәтижесі. Сонымен қатар AI құралдарымен жұмыс істеуді меңгерудемін.</p></li>
-            <li class="reveal is-future"><p class="when" data-i18n="jr5.when">2028 және одан әрі</p><h3 data-i18n="jr5.title">AI Development</h3><p data-i18n="jr5.text">Болашағымды жасанды интеллект әзірлеуімен байланыстырғым келеді. Бұл — қазір ең перспективалы әрі қызықты сала, және мен оның бір бөлігі болғым келеді.</p></li>
+            <li class="reveal is-future" id="t-plans"><p class="when" data-i18n="jr5.when">2028 және одан әрі</p><h3 data-i18n="jr5.title">AI Development</h3><p data-i18n="jr5.text">Болашағымды жасанды интеллект әзірлеуімен байланыстырғым келеді. Бұл — қазір ең перспективалы әрі қызықты сала, және мен оның бір бөлігі болғым келеді.</p></li>
           </ol>
-          <aside class="achievements reveal" aria-labelledby="ach-title">
+          <aside class="achievements reveal" id="t-achievements" aria-labelledby="ach-title">
             <img class="ach-photo" src="assets/img/medals.jpg" width="600" height="600" loading="lazy" decoding="async" alt="«Алтын белгі» медальдары қорапта" data-i18n-attr="alt:img.medals">
             <h3 id="ach-title" data-i18n="ach.title">Жетістіктер</h3>
             <ul>
@@ -250,7 +270,7 @@
           <p class="kicker" data-i18n="exp.kicker">04 — Тәжірибе</p>
           <h2 id="exp-title" data-i18n="exp.title">Оқушыдан — кураторға</h2>
         </header>
-        <article class="exp-card reveal">
+        <article class="exp-card reveal" id="t-curator">
           <div class="exp-meta">
             <p class="exp-role" data-i18n="exp.role">Куратор</p>
             <p class="exp-org" data-i18n="exp.org">ARYSTAN OFFLINE ACADEMY · ҰБТ-ға дайындық курсы</p>
@@ -268,7 +288,7 @@
             </ul>
           </div>
         </article>
-        <article class="extra-card reveal">
+        <article class="extra-card reveal" id="t-activities">
           <h3 data-i18n="extra.title">Университеттегі белсенділік</h3>
           <p data-i18n="extra.text">«Мистер және Мисс ҚБТУ» байқауында досыма би қоюға көмектесіп, онымен бірге сахнада өнер көрсеттім (байқауға қатысушы ретінде емес).</p>
         </article>
@@ -291,7 +311,7 @@
           <li class="stage reveal"><span class="stage-n">05</span><h3 data-i18n="pr.s5.t">Іске қосу</h3><p data-i18n="pr.s5.d">InfinityFree тегін хостингіне HTTPS арқылы жарияланды, код GitHub репозиторийінде сақталған.</p></li>
         </ol>
         <div class="process-details">
-          <details class="reveal" open>
+          <details class="reveal" id="t-prompt" open>
             <summary data-i18n="pr.prompt.t">Алғашқы промпт (қысқаша)</summary>
             <p class="prompt" data-i18n="pr.prompt.d">«Маған Software Engineering курсы бойынша өзім туралы құрылымды, ұқыпты, әдемі сайт керек: басты бет, мен туралы, қызығушылықтар, менің жолым, жобалар, сайт қалай жасалды, байланыс. Сайт үш тілде — қазақша, орысша, ағылшынша болуы керек.»</p>
           </details>
@@ -317,7 +337,7 @@
           <h2 id="ct-title" data-i18n="ct.title">Хабарласыңыз</h2>
           <p class="section-lead" data-i18n="ct.lead">Ұсыныс, сұрақ немесе жай ғана жылы сөз болса — жазыңыз, қуана жауап беремін.</p>
         </header>
-        <div class="contact-cards reveal">
+        <div class="contact-cards reveal" id="t-email">
           <div class="contact-card">
             <p class="c-label" data-i18n="ct.email">Пошта</p>
             <a class="c-value" id="email-link" href="mailto:a_dalishova@kbtu.kz">a_dalishova@kbtu.kz</a>
@@ -337,27 +357,12 @@
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <aside class="privacy reveal" aria-labelledby="privacy-title">
+        <aside class="privacy reveal" id="t-privacy" aria-labelledby="privacy-title">
           <h3 id="privacy-title" data-i18n="privacy.title">Құпиялылық туралы</h3>
           <p data-i18n="privacy.text">Бұл сайт келушілер туралы ешқандай жеке дерек жинамайды: cookie, аналитика мен трекерлер жоқ. Тек таңдаған тіліңіз браузеріңізде сақталады. Телефон нөмірі, мекенжай және басқа жеке деректер әдейі жарияланбаған.</p>
         </aside>
       </div>
     </section>
-    <nav class="pager" id="pager" data-i18n-attr="aria-label:pager.label" aria-label="Бөлімдер арасында ауысу" hidden>
-      <div class="container pager-inner">
-        <a class="pg pg-prev" id="pg-prev" href="#home"><span class="pg-dir">← <span data-i18n="pager.prev">Алдыңғы</span></span><span class="pg-name" id="pg-prev-name"></span></a>
-        <ol class="pg-dots">
-          <li><a href="#home" data-i18n-attr="aria-label:nav.home" aria-label="Басты бет"></a></li>
-          <li><a href="#about" data-i18n-attr="aria-label:nav.about" aria-label="Мен туралы"></a></li>
-          <li><a href="#interests" data-i18n-attr="aria-label:nav.interests" aria-label="Қызығушылықтар"></a></li>
-          <li><a href="#journey" data-i18n-attr="aria-label:nav.journey" aria-label="Менің жолым"></a></li>
-          <li><a href="#experience" data-i18n-attr="aria-label:nav.experience" aria-label="Тәжірибе"></a></li>
-          <li><a href="#process" data-i18n-attr="aria-label:nav.process" aria-label="Сайт қалай жасалды"></a></li>
-          <li><a href="#contact" data-i18n-attr="aria-label:nav.contact" aria-label="Байланыс"></a></li>
-        </ol>
-        <a class="pg pg-next" id="pg-next" href="#about"><span class="pg-dir"><span data-i18n="pager.next">Келесі</span> →</span><span class="pg-name" id="pg-next-name"></span></a>
-      </div>
-    </nav>
   </main>
 
   <footer class="site-footer">
