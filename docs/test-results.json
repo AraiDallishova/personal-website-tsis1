@@ -1,8 +1,8 @@
 {
   "browser": "Google Chrome 158.0.8127.88 (headless, Playwright)",
-  "date": "2026-12-06 17:44",
-  "passed": 19,
-  "total": 19,
+  "date": "2026-12-06 18:02",
+  "passed": 20,
+  "total": 20,
   "tests": [
     {
       "id": "T01",
@@ -15,12 +15,12 @@
     },
     {
       "id": "T02",
-      "name": "Desktop navigation: 6 links, each scrolls its section below the fixed header",
+      "name": "Section tabs: 7 header buttons each show exactly one section, mark it aria-current, start at the top",
       "ac": [
         "AC-02"
       ],
       "result": "PASS",
-      "detail": "links=['#about', '#interests', '#journey', '#experience', '#process', '#contact']; missing=[]; misplaced=[]"
+      "detail": "tabs=['#home', '#about', '#interests', '#journey', '#experience', '#process', '#contact']; problems=none"
     },
     {
       "id": "T03",
@@ -48,7 +48,7 @@
         "AC-07"
       ],
       "result": "PASS",
-      "detail": "450 strings checked; problems=none"
+      "detail": "504 strings checked; problems=none"
     },
     {
       "id": "T06",
@@ -61,7 +61,7 @@
     },
     {
       "id": "T07",
-      "name": "No horizontal overflow at 8 widths (320–1920 px), KK and RU",
+      "name": "No horizontal overflow on all 7 sections at 8 widths (320–1920 px), KK and RU",
       "ac": [
         "AC-03"
       ],
@@ -70,13 +70,13 @@
     },
     {
       "id": "T08",
-      "name": "Mobile menu (390 px): open, localized label, link closes & scrolls, sticky header, Escape",
+      "name": "Mobile menu (390 px): open, localized label, link closes & shows section, sticky header, Escape",
       "ac": [
         "AC-02",
         "AC-03"
       ],
       "result": "PASS",
-      "detail": "open=ok; label=ok; link closes+scrolls=ok; header stays fixed=ok; escape closes, focus back=ok"
+      "detail": "open=ok; label=ok; link closes+shows section=ok; header stays fixed=ok; escape closes, focus back=ok"
     },
     {
       "id": "T09",
@@ -98,7 +98,7 @@
     },
     {
       "id": "T11",
-      "name": "axe-core WCAG 2.1 A/AA + best-practice scan, 3 languages × desktop/mobile",
+      "name": "axe-core WCAG 2.1 A/AA + best-practice scan of all 7 sections, 3 languages × desktop/mobile (42 scans)",
       "ac": [
         "AC-10"
       ],
@@ -122,7 +122,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "28 requests, failed=[], external=[], weight=479 KB, load=699 ms (local)"
+      "detail": "28 requests, failed=[], external=[], weight=498 KB, load=677 ms (local)"
     },
     {
       "id": "T14",
@@ -140,7 +140,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "chars of text=6987, reveal opacity=1"
+      "detail": "chars of text=7758, reveal opacity=1"
     },
     {
       "id": "T16",
@@ -179,6 +179,16 @@
       ],
       "result": "PASS",
       "detail": "{\"h1\": 1, \"h2\": 6, \"landmarks\": true, \"sections\": [\"home\", \"about\", \"interests\", \"journey\", \"experience\", \"process\", \"contact\"], \"langBtns\": [\"kk\", \"ru\", \"en\"], \"viewport\": true, \"imgsNoAlt\": 0}"
+    },
+    {
+      "id": "T20",
+      "name": "Prev/next buttons, dots, deep links (#section), browser Back, focus management, translated labels",
+      "ac": [
+        "AC-02",
+        "AC-04"
+      ],
+      "result": "PASS",
+      "detail": "deep link #journey=ok; labels=ok; next=ok; prev=ok; dot=ok; browser back=ok; focus moves to heading=ok; labels follow language=ok"
     }
   ]
 }

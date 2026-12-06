@@ -72,20 +72,17 @@ async def t01_load(browser, base):
 async def t02_nav(browser, base):
     ctx, page, _ = await new_page(browser, base)
     hrefs = await page.eval_on_selector_all(".main-nav a", "els => els.map(e => e.getAttribute('href'))")
-    missing, not_visible = [], []
+    bad = []
     for h in hrefs:
-        if await page.locator(h).count() != 1:
-            missing.append(h)
-            continue
         await page.click(f".main-nav a[href='{h}']")
-        await wait_scroll_settled(page)
-        top = await page.eval_on_selector(h, "e => e.getBoundingClientRect().top")
-        if not (-5 <= top <= 140):
-            not_visible.append(f"{h}@{int(top)}")
-    hash_ok = page.url.endswith(hrefs[-1])
-    ok = not missing and not not_visible and len(hrefs) == 6 and hash_ok
-    record("T02", "Desktop navigation: 6 links, each scrolls its section below the fixed header", ["AC-02"], ok,
-           f"links={hrefs}; missing={missing}; misplaced={not_visible}")
+        await page.wait_for_timeout(150)
+        state = await page.evaluate("""id => ({visible: [...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id),
+            current: document.querySelector('.main-nav a[aria-current=page]')?.getAttribute('href'), y: scrollY})""", h[1:])
+        if state["visible"] != [h[1:]] or state["current"] != h or state["y"] > 2:
+            bad.append(f"{h}:{state}")
+    ok = not bad and len(hrefs) == 7
+    record("T02", "Section tabs: 7 header buttons each show exactly one section, mark it aria-current, start at the top", ["AC-02"], ok,
+           f"tabs={hrefs}; problems={bad or 'none'}")
     await ctx.close()
 
 
@@ -131,7 +128,7 @@ async def t05_complete(browser, base):
             if text != I18N[lang].get(key):
                 problems.append(f"{lang}:{key}")
         if lang != "kk":
-            body = await page.inner_text("main")
+            body = await page.evaluate("document.querySelector('main').textContent")
             leftover = re.findall(r"[ӘәҒғҚқҢңӨөҰұҮүҺһІі]", body.replace("Ақыл, қайрат, жүректі бірдей ұста,", "").replace("Сонда толық адам боласың елден бөлек.", "").replace("Алтын белгі", ""))
             if leftover:
                 problems.append(f"{lang}: {len(leftover)} Kazakh-only letters outside the quote")
@@ -159,7 +156,11 @@ async def t07_overflow(browser, base):
     for w in (320, 360, 390, 768, 1024, 1280, 1440, 1920):
         for lang in ("kk", "ru"):
             ctx, page, _ = await new_page(browser, base, w=w, h=800, lang=lang)
-            sw = await page.evaluate("document.documentElement.scrollWidth")
+            sw = 0
+            for sec in ("home", "about", "interests", "journey", "experience", "process", "contact"):
+                await page.evaluate(f"location.hash = '{sec}'")
+                await page.wait_for_timeout(60)
+                sw = max(sw, await page.evaluate("document.documentElement.scrollWidth"))
             good = sw <= w
             ok &= good
             if lang == "kk":
@@ -167,7 +168,7 @@ async def t07_overflow(browser, base):
             elif not good:
                 out.append(f"{w}/ru:{sw}")
             await ctx.close()
-    record("T07", "No horizontal overflow at 8 widths (320–1920 px), KK and RU", ["AC-03"], ok, ", ".join(out))
+    record("T07", "No horizontal overflow on all 7 sections at 8 widths (320–1920 px), KK and RU", ["AC-03"], ok, ", ".join(out))
 
 
 async def t08_menu(browser, base):
@@ -180,9 +181,10 @@ async def t08_menu(browser, base):
     label_open = await page.get_attribute(".menu-toggle", "aria-label")
     steps.append(("label", label_open == I18N["kk"]["nav.close"]))
     await page.click(".main-nav a[href='#journey']")
-    await wait_scroll_settled(page)
-    top = await page.eval_on_selector("#journey", "e => e.getBoundingClientRect().top")
-    steps.append(("link closes+scrolls", await page.get_attribute(".menu-toggle", "aria-expanded") == "false" and -5 <= top <= 120))
+    await page.wait_for_timeout(200)
+    shown = await page.evaluate("[...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id)")
+    steps.append(("link closes+shows section", await page.get_attribute(".menu-toggle", "aria-expanded") == "false" and shown == ["journey"]))
+    await page.mouse.wheel(0, 1200); await page.wait_for_timeout(200)
     header_top = await page.eval_on_selector(".site-header", "e => e.getBoundingClientRect().top")
     steps.append(("header stays fixed", header_top == 0))
     await page.click(".menu-toggle")
@@ -190,7 +192,7 @@ async def t08_menu(browser, base):
     focused = await page.evaluate("document.activeElement.className")
     steps.append(("escape closes, focus back", await page.get_attribute(".menu-toggle", "aria-expanded") == "false" and "menu-toggle" in focused))
     ok = all(s[1] for s in steps) and not visible_desktop_nav
-    record("T08", "Mobile menu (390 px): open, localized label, link closes & scrolls, sticky header, Escape", ["AC-02", "AC-03"], ok,
+    record("T08", "Mobile menu (390 px): open, localized label, link closes & shows section, sticky header, Escape", ["AC-02", "AC-03"], ok,
            "; ".join(f"{n}={'ok' if v else 'BAD'}" for n, v in steps))
     await ctx.close()
 
@@ -209,6 +211,7 @@ async def t10_copy(browser, base):
     out, ok = [], True
     for lang in ("kk", "en"):
         ctx, page, _ = await new_page(browser, base, lang=lang, permissions=["clipboard-read", "clipboard-write"])
+        await page.evaluate("location.hash = 'contact'")
         await page.click("#copy-email")
         await page.wait_for_timeout(200)
         status = await page.text_content("#copy-status")
@@ -228,15 +231,19 @@ async def t11_axe(browser, base):
         for w in (1440, 390):
             ctx, page, _ = await new_page(browser, base, w=w, lang=lang, reduced_motion="reduce", bypass_csp=True)
             await page.add_script_tag(content=axe_src)
-            res = await page.evaluate("""async () => {
-                const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}});
-                return r.violations.map(v => ({id: v.id, impact: v.impact, n: v.nodes.length}));
-            }""")
+            res = []
+            for sec in ("home", "about", "interests", "journey", "experience", "process", "contact"):
+                await page.evaluate(f"location.hash = '{sec}'")
+                await page.wait_for_timeout(120)
+                res += await page.evaluate("""async () => {
+                    const r = await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}});
+                    return r.violations.map(v => ({id: v.id, impact: v.impact, n: v.nodes.length}));
+                }""")
             serious = [v for v in res if v["impact"] in ("serious", "critical")]
             ok &= not serious
             out.append(f"{lang}@{w}: {len(res)} violations ({', '.join(v['id'] for v in res) or 'none'})")
             await ctx.close()
-    record("T11", "axe-core WCAG 2.1 A/AA + best-practice scan, 3 languages × desktop/mobile", ["AC-10"], ok, "; ".join(out))
+    record("T11", "axe-core WCAG 2.1 A/AA + best-practice scan of all 7 sections, 3 languages × desktop/mobile (42 scans)", ["AC-10"], ok, "; ".join(out))
 
 
 async def t12_keyboard(browser, base):
@@ -248,6 +255,8 @@ async def t12_keyboard(browser, base):
     on_main = await page.evaluate("document.activeElement.id")
     outline = await page.evaluate("""() => { const b = document.querySelector('.lang-switch button'); b.focus();
         return getComputedStyle(b).outlineStyle; }""")
+    await page.evaluate("location.hash = 'process'")
+    await page.wait_for_timeout(150)
     det = page.locator("#process details").nth(1)
     await det.locator("summary").focus()
     await page.keyboard.press("Enter")
@@ -365,6 +374,34 @@ async def t19_meta(browser, base):
     await ctx.close()
 
 
+async def t20_pager(browser, base):
+    ctx, page, _ = await new_page(browser, base, lang="en")
+    steps = []
+    await page.goto(base + "/?lang=en#journey")
+    await page.wait_for_timeout(200)
+    vis = await page.evaluate("[...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id)")
+    steps.append(("deep link #journey", vis == ["journey"]))
+    prev_name = await page.text_content("#pg-prev-name"); next_name = await page.text_content("#pg-next-name")
+    steps.append(("labels", prev_name == I18N["en"]["nav.interests"] and next_name == I18N["en"]["nav.experience"]))
+    await page.click("#pg-next"); await page.wait_for_timeout(150)
+    steps.append(("next", page.url.endswith("#experience")))
+    await page.click("#pg-prev"); await page.wait_for_timeout(150)
+    steps.append(("prev", page.url.endswith("#journey")))
+    await page.click(".pg-dots a[href='#contact']"); await page.wait_for_timeout(150)
+    steps.append(("dot", page.url.endswith("#contact") and await page.is_hidden("#pg-next")))
+    await page.go_back(); await page.wait_for_timeout(200)
+    vis = await page.evaluate("[...document.querySelectorAll('main > section')].filter(s => !s.hidden).map(s => s.id)")
+    steps.append(("browser back", vis == ["journey"]))
+    focused = await page.evaluate("document.activeElement.tagName")
+    steps.append(("focus moves to heading", focused == "H2"))
+    await page.click(".lang-switch button[data-lang='kk']")
+    steps.append(("labels follow language", await page.text_content("#pg-next-name") == I18N["kk"]["nav.experience"]))
+    ok = all(v for _, v in steps)
+    record("T20", "Prev/next buttons, dots, deep links (#section), browser Back, focus management, translated labels", ["AC-02", "AC-04"], ok,
+           "; ".join(f"{n}={'ok' if v else 'BAD'}" for n, v in steps))
+    await ctx.close()
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="http://localhost:8765")
@@ -382,6 +419,7 @@ async def main():
         t17_static_security()
         await t18_xss(browser, args.base)
         await t19_meta(browser, args.base)
+        await t20_pager(browser, args.base)
         await browser.close()
     results.sort(key=lambda r: r["id"])
     passed = sum(r["result"] == "PASS" for r in results)

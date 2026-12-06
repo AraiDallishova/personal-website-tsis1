@@ -32,6 +32,7 @@
 
       <nav class="main-nav" id="main-nav" data-i18n-attr="aria-label:nav.label" aria-label="Негізгі мәзір">
         <ul>
+          <li><a href="#home" data-i18n="nav.home">Басты бет</a></li>
           <li><a href="#about" data-i18n="nav.about">Мен туралы</a></li>
           <li><a href="#interests" data-i18n="nav.interests">Қызығушылықтар</a></li>
           <li><a href="#journey" data-i18n="nav.journey">Менің жолым</a></li>
@@ -55,6 +56,7 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <h1 class="sr-only" data-i18n="meta.title">Арай Далишова — жеке сайт</h1>
 
     <!-- 1. HOME -->
     <section class="hero" id="home" aria-labelledby="hero-title">
@@ -62,10 +64,10 @@
       <div class="container hero-grid">
         <div class="hero-text reveal">
           <p class="eyebrow" data-i18n="hero.eyebrow">ҚБТУ · Ақпараттық технологиялар және инженерия мектебі</p>
-          <h1 id="hero-title">
+          <p class="hero-title" id="hero-title">
             <span class="hello" data-i18n="hero.hello">Сәлем, мен —</span>
             <span class="name" data-i18n="hero.name">Арай Далишова</span>
-          </h1>
+          </p>
           <p class="role" data-i18n="hero.role">Ақпараттық жүйелер мамандығының студенті · 2024–2028</p>
           <p class="lead" data-i18n="hero.lead">Тыңдай білетін, ойлана сөйлейтін және болашағын жасанды интеллектпен байланыстырғысы келетін адаммын. Бұл сайт — менің кім екенім, неге сүйсінетінім және қайда бара жатқаным туралы шағын әңгіме.</p>
           <div class="cta-row">
@@ -74,6 +76,11 @@
           </div>
         </div>
         <div class="hero-portrait reveal">
+          <svg class="orbits" viewBox="0 0 400 480" aria-hidden="true">
+            <ellipse class="o o-mind" cx="200" cy="240" rx="196" ry="214"/>
+            <ellipse class="o o-will" cx="200" cy="240" rx="182" ry="232"/>
+            <ellipse class="o o-heart" cx="200" cy="240" rx="206" ry="200"/>
+          </svg>
           <figure class="portrait-frame"><img src="assets/img/photo.jpg" width="760" height="950" alt="Арай Далишованың портреті" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high"><div class="portrait-placeholder" hidden><div><p class="mono">АД</p><p class="soon" data-i18n="hero.photoSoon">Фото жақында</p></div></div></figure>
           <ul class="triad" aria-hidden="true">
             <li class="t-mind" data-i18n="triad.mind">Ақыл</li>
@@ -102,7 +109,7 @@
     <!-- 2. ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="01">
           <p class="kicker" data-i18n="about.kicker">01 — Мен туралы</p>
           <h2 id="about-title" data-i18n="about.title">Тыныш, бірақ терең</h2>
         </header>
@@ -135,7 +142,7 @@
     <!-- 3. INTERESTS -->
     <section class="section section-tint" id="interests" aria-labelledby="int-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="02">
           <p class="kicker" data-i18n="int.kicker">02 — Қызығушылықтар</p>
           <h2 id="int-title" data-i18n="int.title">Жүрегім жақын тұратын нәрселер</h2>
           <p class="section-lead" data-i18n="int.lead">Өзіммен өткізген уақыт мені тыныштандырып, шабыт береді. Міне, өмірімді жарқын ететін нәрселер.</p>
@@ -157,11 +164,22 @@
           </article>
           <article class="interest reveal">
             <div class="interest-art art-books" aria-hidden="true">
-              <svg viewBox="0 0 160 120"><path d="M20 104h120" class="ln"/><rect x="30" y="40" width="16" height="64" rx="2" class="fill-a"/><rect x="48" y="30" width="14" height="74" rx="2" class="fill-b"/><rect x="64" y="46" width="18" height="58" rx="2" class="fill-c"/><rect x="84" y="36" width="12" height="68" rx="2" class="fill-a soft"/><circle cx="116" cy="60" r="16" class="fill-paper ln"/><path d="M127 72l14 16" class="ln thick"/><path d="M110 56q6-6 12 0" class="ln"/></svg>
+              <svg viewBox="0 0 220 130">
+                <path d="M14 116h192" class="ln"/>
+                <rect x="40" y="96" width="120" height="20" rx="2" class="fill-b"/>
+                <rect x="34" y="76" width="132" height="20" rx="2" class="fill-ink"/>
+                <text x="100" y="89.5" class="spine-t">AGATHA CHRISTIE</text>
+                <rect x="46" y="58" width="112" height="18" rx="2" class="fill-c"/>
+                <rect x="40" y="40" width="96" height="18" rx="2" class="fill-a"/>
+                <path d="M50 76v-18M150 96v-20" class="ln thin"/>
+                <circle cx="174" cy="52" r="17" class="fill-paper ln"/>
+                <path d="M186 65l16 18" class="ln thick"/>
+                <path d="M166 48q8-7 16 0" class="ln"/>
+              </svg>
             </div>
             <p class="tag" data-i18n="int3.tag">Сүйікті жанр</p>
             <h3 data-i18n="int3.title">Детектив кітаптар</h3>
-            <p data-i18n="int3.text">Кітап оқу маған шындықтан сәл үзіліс беріп, басқа әлемге енуге мүмкіндік береді. Әсіресе детективтерді және адамгершілік құндылықтары бар қызықты оқиғаларды жақсы көремін.</p>
+            <p data-i18n="int3.text">Кітап оқу маған шындықтан сәл үзіліс беріп, басқа әлемге енуге мүмкіндік береді. Әсіресе детективтерді — бәрінен бұрын Агата Кристиді — және адамгершілік құндылықтары бар қызықты оқиғаларды жақсы көремін.</p>
           </article>
           <article class="interest reveal">
             <div class="interest-art art-photo"><img src="assets/img/painting.jpg" width="700" height="820" loading="lazy" decoding="async" alt="Менің суретім: түнгі көл үстіндегі шамдар" data-i18n-attr="alt:img.painting"></div>
@@ -182,13 +200,23 @@
             <p data-i18n="int6.text">Ас үйде уақыт өткізгенді жақсы көремін, әсіресе пісірілген тағамдарды: бәліштер, рогаликтер, қытырлақ тауық. Жақындарымның дастарханнан риза болып тұрғанын көру — мен үшін үлкен қуаныш.</p>
           </article>
         </div>
+        <div class="shelf-wrap reveal">
+          <h3 class="sub-title" data-i18n="books.title">Менің кітап сөрем</h3>
+          <p class="sub-lead" data-i18n="books.lead">Оқып шыққан әрі жүрегімде із қалдырған кітаптар.</p>
+          <ul class="shelf">
+            <li class="book b1"><span class="spine" aria-hidden="true"><span data-i18n="book1.author">Агата Кристи</span></span><div class="book-info"><h4 data-i18n="book1.title">Агата Кристи детективтері</h4><p class="by" data-i18n="book1.author">Агата Кристи</p><p data-i18n="book1.text">Әр оқиға — шешімін күткен жұмбақ. Соңғы бетке дейін кінәліні табуға тырысамын — судоку сияқты, тек кейіпкерлермен.</p></div></li>
+            <li class="book b2"><span class="spine" aria-hidden="true"><span data-i18n="book2.author">Джон Грин</span></span><div class="book-info"><h4 data-i18n="book2.title">«Жұлдыздар кінәлі»</h4><p class="by" data-i18n="book2.author">Джон Грин</p><p data-i18n="book2.text">Махаббат пен өмірдің нәзіктігі туралы тебірентерлік кітап. Бір демде оқылады да, ұзақ уақыт есте қалады.</p></div></li>
+            <li class="book b3"><span class="spine" aria-hidden="true"><span data-i18n="book3.author">Джек Лондон</span></span><div class="book-info"><h4 data-i18n="book3.title">«Мартин Иден»</h4><p class="by" data-i18n="book3.author">Джек Лондон</p><p data-i18n="book3.text">Еңбек пен өзін-өзі тәрбиелеу адамды қалай өзгертетіні туралы әңгіме. Табандылыққа сүйсінетін маған ерекше жақын.</p></div></li>
+            <li class="book b4"><span class="spine" aria-hidden="true"><span data-i18n="book4.author">Бенджамин Франклин</span></span><div class="book-info"><h4 data-i18n="book4.title">«Уақыт — ақша. Өмірбаян»</h4><p class="by" data-i18n="book4.author">Бенджамин Франклин</p><p data-i18n="book4.text">Тәртіп, уақыттың құны және күн сайын жақсаруға ұмтылу туралы. Одан өзіме көп ой түйдім.</p></div></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 4. JOURNEY -->
     <section class="section" id="journey" aria-labelledby="jr-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="03">
           <p class="kicker" data-i18n="jr.kicker">03 — Менің жолым</p>
           <h2 id="jr-title" data-i18n="jr.title">Мектептен — жасанды интеллектке дейін</h2>
         </header>
@@ -218,7 +246,7 @@
     <!-- 5. EXPERIENCE -->
     <section class="section section-ink" id="experience" aria-labelledby="exp-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="04">
           <p class="kicker" data-i18n="exp.kicker">04 — Тәжірибе</p>
           <h2 id="exp-title" data-i18n="exp.title">Оқушыдан — кураторға</h2>
         </header>
@@ -250,7 +278,7 @@
     <!-- 6. PROCESS -->
     <section class="section" id="process" aria-labelledby="pr-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="05">
           <p class="kicker" data-i18n="pr.kicker">05 — Сайт қалай жасалды</p>
           <h2 id="pr-title" data-i18n="pr.title">Идеядан іске қосуға дейін</h2>
           <p class="section-lead" data-i18n="pr.lead">Бұл сайт Software Engineering курсының TSIS #1 тапсырмасы аясында vibe-coding әдісімен жасалды: мен талаптар мен мазмұнды анықтадым, AI көмекшісі кодты жазды, ал мен әр нәтижені тексеріп, түзеттім.</p>
@@ -284,7 +312,7 @@
     <!-- 7. CONTACT -->
     <section class="section section-tint" id="contact" aria-labelledby="ct-title">
       <div class="container contact-grid">
-        <header class="section-head reveal">
+        <header class="section-head reveal" data-num="06">
           <p class="kicker" data-i18n="ct.kicker">06 — Байланыс</p>
           <h2 id="ct-title" data-i18n="ct.title">Хабарласыңыз</h2>
           <p class="section-lead" data-i18n="ct.lead">Ұсыныс, сұрақ немесе жай ғана жылы сөз болса — жазыңыз, қуана жауап беремін.</p>
@@ -315,6 +343,21 @@
         </aside>
       </div>
     </section>
+    <nav class="pager" id="pager" data-i18n-attr="aria-label:pager.label" aria-label="Бөлімдер арасында ауысу" hidden>
+      <div class="container pager-inner">
+        <a class="pg pg-prev" id="pg-prev" href="#home"><span class="pg-dir">← <span data-i18n="pager.prev">Алдыңғы</span></span><span class="pg-name" id="pg-prev-name"></span></a>
+        <ol class="pg-dots">
+          <li><a href="#home" data-i18n-attr="aria-label:nav.home" aria-label="Басты бет"></a></li>
+          <li><a href="#about" data-i18n-attr="aria-label:nav.about" aria-label="Мен туралы"></a></li>
+          <li><a href="#interests" data-i18n-attr="aria-label:nav.interests" aria-label="Қызығушылықтар"></a></li>
+          <li><a href="#journey" data-i18n-attr="aria-label:nav.journey" aria-label="Менің жолым"></a></li>
+          <li><a href="#experience" data-i18n-attr="aria-label:nav.experience" aria-label="Тәжірибе"></a></li>
+          <li><a href="#process" data-i18n-attr="aria-label:nav.process" aria-label="Сайт қалай жасалды"></a></li>
+          <li><a href="#contact" data-i18n-attr="aria-label:nav.contact" aria-label="Байланыс"></a></li>
+        </ol>
+        <a class="pg pg-next" id="pg-next" href="#about"><span class="pg-dir"><span data-i18n="pager.next">Келесі</span> →</span><span class="pg-name" id="pg-next-name"></span></a>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">

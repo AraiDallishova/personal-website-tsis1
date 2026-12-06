@@ -36,12 +36,18 @@ async def main():
             await shot(b, f"desktop_full_{lang}", 1440, 900, lang, full=True)
         await shot(b, "tablet_home_ru", 768, 1024, "ru")
         for sec in ("about", "interests", "journey", "experience", "process", "contact"):
-            await shot(b, f"section_{sec}_en", 1440, 900, "en", element=f"#{sec}")
+            async def go(p, sec=sec):
+                await p.evaluate(f"location.hash = '{sec}'"); await p.wait_for_timeout(900)
+                for y in range(0, 6000, 600):
+                    await p.evaluate(f"window.scrollTo(0,{y})"); await p.wait_for_timeout(40)
+                await p.evaluate("window.scrollTo(0,0)"); await p.wait_for_timeout(400)
+            await shot(b, f"section_{sec}_en", 1440, 900, "en", action=go, full=True)
+            await shot(b, f"section_{sec}_ru_mobile", 390, 844, "ru", action=go, scale=1)
         async def menu(p):
             await p.click(".menu-toggle"); await p.wait_for_timeout(400)
         await shot(b, "mobile_menu_ru", 390, 844, "ru", action=menu, scale=2)
         async def copy(p):
-            await p.locator("#contact").scroll_into_view_if_needed(); await p.click("#copy-email")
+            await p.evaluate("location.hash = 'contact'"); await p.wait_for_timeout(900); await p.click("#copy-email")
         await shot(b, "copy_feedback_kk", 1440, 900, "kk", action=copy, element=".contact-cards")
         async def nf(p):
             await p.goto(f"{BASE}/404.html?lang=ru"); await p.wait_for_load_state("networkidle")
