@@ -15,6 +15,9 @@ async def shot(b, name, w, h, lang, action=None, full=False, element=None, scale
     await p.evaluate("document.fonts.ready")
     await p.evaluate("""() => Promise.all([...document.images].map(i => { i.loading = 'eager';
         return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); }))""")
+    for y in range(0, 16000, 700):
+        await p.evaluate(f"window.scrollTo(0,{y})"); await p.wait_for_timeout(40)
+    await p.evaluate("window.scrollTo(0,0)"); await p.wait_for_timeout(500)
     if action: await action(p)
     await p.wait_for_timeout(250)
     if element:

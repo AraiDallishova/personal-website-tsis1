@@ -453,11 +453,14 @@ details p { padding-bottom: 20px; margin: 0; }
 .nf .lang-switch { display: inline-flex; margin-top: 12px; }
 
 /* photos */
-.art-photo { height: 240px; padding: 0; }
-.art-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.art-photo { display: block; position: relative; height: 240px; padding: 0; background: var(--paper-2); }
+.art-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .ach-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin-bottom: 22px; }
 .polaroid { width: min(100%, 240px); margin-top: 28px; transform: rotate(-3deg); filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .35)); transition: transform .4s var(--ease); }
 .polaroid:hover { transform: rotate(0deg) scale(1.02); }
 @media (max-width: 960px) { .polaroid { width: min(70%, 240px); } }
 .portrait-placeholder[hidden] { display: none; }
 .ach-photo, .polaroid { height: auto; }
+.art-photo img[src*="mountains"] { object-position: 62% 35%; }
+.art-photo img[src*="cooking"] { object-position: 50% 70%; }
+.art-photo img[src*="stage"] { object-position: 50% 90%; }

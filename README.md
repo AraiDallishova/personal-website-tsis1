@@ -13,7 +13,7 @@ Three languages: **Kazakh (default), Russian, English**. Static site — HTML, C
 |---|---------|--------|
 | 1 | Home — name, photo, greeting, Abai quote | `#home` |
 | 2 | About me — character, values, inspiration | `#about` |
-| 3 | Interests — stage & singing, sudoku, detective novels, drawing & music | `#interests` |
+| 3 | Interests — stage & singing, sudoku, detective novels, painting, mountains, cooking | `#interests` |
 | 4 | My path — school, UNT, KBTU, now, AI plans + achievements | `#journey` |
 | 5 | Experience — curator at ARYSTAN OFFLINE ACADEMY | `#experience` |
 | 6 | How I built this site — stages, first prompt, tools, verification | `#process` |

@@ -1,6 +1,6 @@
 {
   "browser": "Google Chrome 158.0.8127.88 (headless, Playwright)",
-  "date": "2026-12-06 17:32",
+  "date": "2026-12-06 17:41",
   "passed": 19,
   "total": 19,
   "tests": [
@@ -48,7 +48,7 @@
         "AC-07"
       ],
       "result": "PASS",
-      "detail": "423 strings checked; problems=none"
+      "detail": "450 strings checked; problems=none"
     },
     {
       "id": "T06",
@@ -122,7 +122,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "28 requests, failed=[], external=[], weight=475 KB, load=745 ms (local)"
+      "detail": "28 requests, failed=[], external=[], weight=479 KB, load=719 ms (local)"
     },
     {
       "id": "T14",
@@ -140,7 +140,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "chars of text=6575, reveal opacity=1"
+      "detail": "chars of text=6993, reveal opacity=1"
     },
     {
       "id": "T16",
