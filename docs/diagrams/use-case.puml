@@ -3,7 +3,7 @@ left to right direction
 skinparam packageStyle rectangle
 actor Visitor as V
 actor "Reviewer (teacher)" as R
-actor "Site owner (Aray)" as O
+actor "Site owner (Arai)" as O
 V <|-- R
 rectangle "Personal website" {
   usecase "Read sections\n(home, about, interests,\npath, experience, process)" as UC1

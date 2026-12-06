@@ -1,10 +1,10 @@
-# Aray Dalishova — personal website
+# Arai Dalishova — personal website
 
 Personal website built for **Software Engineering — TSIS #1** (KBTU, SITE, 2026) with a documented vibe-coding workflow.
 Three languages: **Kazakh (default), Russian, English**. Static site — HTML, CSS, vanilla JavaScript — hosted on InfinityFree over HTTPS.
 
 - Live site: `https://<your-subdomain>` *(add after deployment)*
-- Author: Aray Dalishova, Information Systems, 2024–2028
+- Author: Arai Dalishova, Information Systems, 2024–2028
 - AI assistant: Claude (Anthropic), model Claude Opus 5.5
 
 ## Sections
@@ -66,7 +66,7 @@ Phone number, address, ID numbers, grades and documents are intentionally not pu
 
 ## Licences
 
-- Code and texts: © 2026 Aray Dalishova — see `LICENSE`.
+- Code and texts: © 2026 Arai Dalishova — see `LICENSE`.
 - Fonts: Cormorant Garamond and Manrope, SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`), packaged by Fontsource.
 - axe-core (tests only): Mozilla Public License 2.0 (`tests/vendor/axe-LICENSE.txt`).
 - Illustrations and favicon: original SVG made for this site.

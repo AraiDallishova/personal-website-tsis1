@@ -1,6 +1,6 @@
 {
   "browser": "Google Chrome 158.0.8127.88 (headless, Playwright)",
-  "date": "2026-12-06 17:41",
+  "date": "2026-12-06 17:44",
   "passed": 19,
   "total": 19,
   "tests": [
@@ -11,7 +11,7 @@
         "AC-01"
       ],
       "result": "PASS",
-      "detail": "kk: 'Арай Далишова — жеке сайт', console errors=0; ru: 'Арай Далишова — личный сайт', console errors=0; en: 'Aray Dalishova — personal website', console errors=0"
+      "detail": "kk: 'Арай Далишова — жеке сайт', console errors=0; ru: 'Арай Далишова — личный сайт', console errors=0; en: 'Arai Dalishova — personal website', console errors=0"
     },
     {
       "id": "T02",
@@ -85,7 +85,7 @@
         "AC-09"
       ],
       "result": "PASS",
-      "detail": "2 external links, bad=[]; mailto=mailto:aray.dalishova@example.com"
+      "detail": "2 external links, bad=[]; mailto=mailto:a_dalishova@kbtu.kz"
     },
     {
       "id": "T10",
@@ -122,7 +122,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "28 requests, failed=[], external=[], weight=479 KB, load=719 ms (local)"
+      "detail": "28 requests, failed=[], external=[], weight=479 KB, load=699 ms (local)"
     },
     {
       "id": "T14",
@@ -140,7 +140,7 @@
         "AC-12"
       ],
       "result": "PASS",
-      "detail": "chars of text=6993, reveal opacity=1"
+      "detail": "chars of text=6987, reveal opacity=1"
     },
     {
       "id": "T16",

@@ -1,4 +1,4 @@
-/* Aray Dalishova — site behaviour.
+/* Arai Dalishova — site behaviour.
    Language switching, mobile menu, active-section highlight, reveal-on-scroll,
    copy-email with feedback, portrait fallback. No external requests, no innerHTML. */
 (function () {

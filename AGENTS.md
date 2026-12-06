@@ -1,7 +1,7 @@
 # AGENTS.md — instructions for AI coding assistants
 
 ## Scope
-Static personal website of Aray Dalishova (KBTU, Information Systems) for Software Engineering TSIS #1.
+Static personal website of Arai Dalishova (KBTU, Information Systems) for Software Engineering TSIS #1.
 Seven sections in this order: home, about, interests, journey, experience, process, contact. No backend, no database, no login, no contact form.
 
 ## Hard rules
