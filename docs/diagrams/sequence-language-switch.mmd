@@ -14,6 +14,9 @@ sequenceDiagram
     S-->>M: "ru" | null | error
     M->>D: read I18N[lang]
     M->>B: applyLanguage(): textContent of [data-i18n], attributes, html lang, title, meta
+    M->>B: showSection(location.hash or "home")
+    V->>B: Clicks a topic button (e.g. “Interests”)
+    B->>M: hashchange → showSection("interests"): hide others, focus heading
     V->>B: Clicks “ENG” in the language switch
     B->>M: click handler
     M->>D: read I18N.en

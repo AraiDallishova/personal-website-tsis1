@@ -13,11 +13,13 @@ Three languages: **Kazakh (default), Russian, English**. Static site — HTML, C
 |---|---------|--------|
 | 1 | Home — name, photo, greeting, Abai quote | `#home` |
 | 2 | About me — character, values, inspiration | `#about` |
-| 3 | Interests — stage & singing, sudoku, detective novels, painting, mountains, cooking | `#interests` |
+| 3 | Interests — six hobbies + bookshelf (Agatha Christie, John Green, Jack London, Benjamin Franklin) | `#interests` |
 | 4 | My path — school, UNT, KBTU, now, AI plans + achievements | `#journey` |
 | 5 | Experience — curator at ARYSTAN OFFLINE ACADEMY | `#experience` |
 | 6 | How I built this site — stages, first prompt, tools, verification | `#process` |
 | 7 | Contact — e-mail (copy), Instagram, GitHub, privacy statement | `#contact` |
+
+Topic buttons in the header open one section at a time (with ← / → and dots at the bottom, deep links like `#interests`, browser Back works). Without JavaScript all sections are shown on one long page.
 
 ## Project structure
 
@@ -35,7 +37,7 @@ content/i18n.json        ALL texts in KK / RU / EN — single source of truth
 content/profile.json     e-mail, Instagram, GitHub, photo path
 src/*.template.html      page templates with {{key}} placeholders
 tools/build.py           builds index.html, 404.html, js/i18n.js; fails if a key is missing in any language
-tests/run_tests.py       19 automated tests (Playwright + axe-core)
+tests/run_tests.py       20 automated tests (Playwright + axe-core)
 docs/                    diagrams (Mermaid / PlantUML), test results, screenshots, user-testing sheet
 ```
 

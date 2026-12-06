@@ -17,7 +17,7 @@ Seven sections in this order: home, about, interests, journey, experience, proce
 ```bash
 python3 tools/build.py
 python3 -m http.server 8765
-python3 tests/run_tests.py      # must end with "19/19 passed"
+python3 tests/run_tests.py      # must end with "20/20 passed"
 ```
 
 ## Conventions

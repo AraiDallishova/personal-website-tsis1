@@ -1,6 +1,6 @@
 flowchart LR
     subgraph SRC["Source of truth (edited by me)"]
-        J["content/i18n.json<br/>138 keys × KK/RU/EN"]
+        J["content/i18n.json<br/>168 keys × KK/RU/EN"]
         P["content/profile.json<br/>email · instagram · github · photo"]
         T["src/index.template.html<br/>src/404.template.html"]
     end
@@ -12,12 +12,12 @@ flowchart LR
         H["index.html · 404.html"]
         CSS["css/fonts.css · css/style.css"]
         JS1["js/i18n.js (generated)"]
-        JS2["js/main.js<br/>language · menu · scroll-spy · reveal · copy"]
+        JS2["js/main.js<br/>language · section switcher · menu · reveal · copy"]
         A["assets/fonts (OFL) · assets/img · favicon.svg"]
         HT[".htaccess<br/>HTTPS redirect · headers · 404"]
     end
     subgraph QA["Quality (not uploaded)"]
-        TS["tests/run_tests.py<br/>Playwright + axe-core, 19 tests"]
+        TS["tests/run_tests.py<br/>Playwright + axe-core, 20 tests"]
     end
     J --> C --> R
     T --> R
