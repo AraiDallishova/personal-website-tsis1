@@ -379,7 +379,7 @@ async def t20_topics(browser, base):
     steps = []
     chips = await page.eval_on_selector_all(".topics a", "els => els.map(e => e.getAttribute('href'))")
     missing = [c for c in chips if await page.locator(c).count() != 1]
-    steps.append((f"{len(chips)} topic chips, all targets exist", len(chips) == 13 and not missing))
+    steps.append((f"{len(chips)} topic chips, all targets exist", len(chips) == 14 and not missing))
     wrong = []
     for c in chips:
         await page.click(f".topics a[href='{c}']")
