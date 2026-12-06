@@ -63,6 +63,19 @@ def photo_block(profile, kk):
     )
 
 
+def asset_version(rel):
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
+def bust_cache(text):
+    """Append ?v=<content hash> to local CSS/JS so browsers and hosting caches never serve stale files."""
+    def add(m):
+        path = m.group(2)
+        return f'{m.group(1)}{path}?v={asset_version(path.lstrip("/"))}"'
+    return re.sub(r'((?:href|src)=")(/?(?:css|js)/[\w.-]+\.(?:css|js))"', add, text)
+
+
 def render(template_path, out_path, kk, known, profile):
     text = template_path.read_text(encoding="utf-8")
     text = text.replace("{{PHOTO}}", photo_block(profile, kk))
@@ -82,7 +95,7 @@ def render(template_path, out_path, kk, known, profile):
     unknown = used - known
     if unknown:
         sys.exit(f"{template_path.name}: unknown keys {sorted(unknown)}")
-    out_path.write_text(text, encoding="utf-8")
+    out_path.write_text(bust_cache(text), encoding="utf-8")
     return used
 
 
