@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant M as main.js
+    participant D as i18n.js (dictionary)
+    participant S as localStorage
+
+    V->>B: Opens https://…/ (optionally ?lang=ru)
+    B->>B: Renders index.html (Kazakh baked in, works without JS)
+    B->>M: DOMContentLoaded (deferred script)
+    M->>M: pickInitialLang(): URL ?lang → saved → navigator.language → kk
+    M->>S: getItem("site-lang") (try/catch)
+    S-->>M: "ru" | null | error
+    M->>D: read I18N[lang]
+    M->>B: applyLanguage(): textContent of [data-i18n], attributes, html lang, title, meta
+    V->>B: Clicks “ENG” in the language switch
+    B->>M: click handler
+    M->>D: read I18N.en
+    M->>B: update every tagged node + aria-pressed
+    M->>S: setItem("site-lang", "en")
+    V->>B: Clicks “Copy” on the e-mail card
+    B->>M: click handler
+    alt Secure context with Clipboard API
+        M->>B: navigator.clipboard.writeText(email)
+    else Fallback
+        M->>B: execCommand("copy") on hidden textarea
+    end
+    M-->>V: Localized status in aria-live region (“Email copied ✓”)

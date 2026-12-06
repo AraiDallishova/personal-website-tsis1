@@ -1,0 +1,22 @@
+@startuml use-case
+left to right direction
+skinparam packageStyle rectangle
+actor Visitor as V
+actor "Reviewer (teacher)" as R
+actor "Site owner (Aray)" as O
+V <|-- R
+rectangle "Personal website" {
+  usecase "Read sections\n(home, about, interests,\npath, experience, process)" as UC1
+  usecase "Switch language\n(KK / RU / EN)" as UC2
+  usecase "Navigate on mobile\n(menu)" as UC3
+  usecase "Copy e-mail /\nopen Instagram, GitHub" as UC4
+  usecase "Inspect how the site\nwas built" as UC5
+  usecase "Edit content in\ni18n.json and rebuild" as UC6
+}
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+R --> UC5
+O --> UC6
+@enduml

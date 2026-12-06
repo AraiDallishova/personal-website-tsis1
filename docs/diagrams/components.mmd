@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph SRC["Source of truth (edited by me)"]
+        J["content/i18n.json<br/>138 keys × KK/RU/EN"]
+        P["content/profile.json<br/>email · instagram · github · photo"]
+        T["src/index.template.html<br/>src/404.template.html"]
+    end
+    subgraph BUILD["Build (tools/build.py)"]
+        C["Parity check<br/>(all keys in all 3 languages)"]
+        R["Render templates<br/>(bake Kazakh, escape HTML)"]
+    end
+    subgraph PUB["Published to InfinityFree /htdocs"]
+        H["index.html · 404.html"]
+        CSS["css/fonts.css · css/style.css"]
+        JS1["js/i18n.js (generated)"]
+        JS2["js/main.js<br/>language · menu · scroll-spy · reveal · copy"]
+        A["assets/fonts (OFL) · assets/img · favicon.svg"]
+        HT[".htaccess<br/>HTTPS redirect · headers · 404"]
+    end
+    subgraph QA["Quality (not uploaded)"]
+        TS["tests/run_tests.py<br/>Playwright + axe-core, 19 tests"]
+    end
+    J --> C --> R
+    T --> R
+    P --> R
+    R --> H
+    C --> JS1
+    H --> CSS & JS1 & JS2 & A
+    JS2 --> JS1
+    TS -. verifies .-> H

@@ -1,0 +1,183 @@
+{
+  "browser": "Google Chrome 158.0.8127.88 (headless, Playwright)",
+  "date": "2026-12-06 17:22",
+  "passed": 16,
+  "total": 19,
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Page loads in every language with correct <title>, no console/CSP errors",
+      "ac": [
+        "AC-01",
+        "AC-04"
+      ],
+      "result": "PASS",
+      "detail": "kk: 'Арай Далишова — жеке сайт', console errors=0; ru: 'Арай Далишова — личный сайт', console errors=0; en: 'Aray Dalishova — personal website', console errors=0"
+    },
+    {
+      "id": "T02",
+      "name": "Desktop navigation: 6 links, each scrolls its section below the fixed header",
+      "ac": [
+        "AC-02"
+      ],
+      "result": "PASS",
+      "detail": "links=['#about', '#interests', '#journey', '#experience', '#process', '#contact']; missing=[]; misplaced=[]"
+    },
+    {
+      "id": "T03",
+      "name": "Language switch KK→RU→EN→KK updates text, <html lang>, title, meta description, aria-pressed",
+      "ac": [
+        "AC-05"
+      ],
+      "result": "PASS",
+      "detail": "ru:ok, en:ok, kk:ok"
+    },
+    {
+      "id": "T04",
+      "name": "Chosen language persists after reload (localStorage)",
+      "ac": [
+        "AC-06"
+      ],
+      "result": "PASS",
+      "detail": "after EN+reload='en', after RU+reload='ru'"
+    },
+    {
+      "id": "T05",
+      "name": "Translation completeness: every tagged element shows its own language; no untranslated Kazakh left",
+      "ac": [
+        "AC-05",
+        "AC-07"
+      ],
+      "result": "PASS",
+      "detail": "414 strings checked; problems=none"
+    },
+    {
+      "id": "T06",
+      "name": "UTF-8 + Kazakh letters (ә ғ қ ң ө ұ ү һ і) render with the self-hosted fonts",
+      "ac": [
+        "AC-07"
+      ],
+      "result": "PASS",
+      "detail": "{\"charset\": \"UTF-8\", \"manrope\": true, \"serif\": true}"
+    },
+    {
+      "id": "T07",
+      "name": "No horizontal overflow at 8 widths (320–1920 px), KK and RU",
+      "ac": [
+        "AC-03"
+      ],
+      "result": "PASS",
+      "detail": "320:ok, 360:ok, 390:ok, 768:ok, 1024:ok, 1280:ok, 1440:ok, 1920:ok"
+    },
+    {
+      "id": "T08",
+      "name": "Mobile menu (390 px): open, localized label, link closes & scrolls, sticky header, Escape",
+      "ac": [
+        "AC-02",
+        "AC-03"
+      ],
+      "result": "FAIL",
+      "detail": "open=ok; label=ok; link closes+scrolls=BAD; header stays fixed=ok; escape closes, focus back=ok"
+    },
+    {
+      "id": "T09",
+      "name": "External links: HTTPS, new tab, rel=\"noopener noreferrer\"; mailto present",
+      "ac": [
+        "AC-09"
+      ],
+      "result": "PASS",
+      "detail": "2 external links, bad=[]; mailto=mailto:aray.dalishova@example.com"
+    },
+    {
+      "id": "T10",
+      "name": "Copy-email button copies the address and shows a localized confirmation (aria-live)",
+      "ac": [
+        "AC-08"
+      ],
+      "result": "PASS",
+      "detail": "kk: status='Пошта көшірілді ✓', clipboard=match; en: status='Email copied ✓', clipboard=match"
+    },
+    {
+      "id": "T11",
+      "name": "t11_axe",
+      "ac": [],
+      "result": "FAIL",
+      "detail": "exception: Page.add_script_tag: Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-KTSJmUUM3yhJqOcLeRL8LahahJ2jnA0NU5T1HUqe2Vw='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked."
+    },
+    {
+      "id": "T12",
+      "name": "Keyboard: skip link is first & moves focus to <main>, visible focus ring, <details> opens/closes with Enter",
+      "ac": [
+        "AC-10"
+      ],
+      "result": "PASS",
+      "detail": "first=skip-link, focus after skip=main, outline=solid, details open=True close=True"
+    },
+    {
+      "id": "T13",
+      "name": "All assets load (no 4xx/5xx), zero third-party requests, page weight < 600 KB",
+      "ac": [
+        "AC-11",
+        "AC-12"
+      ],
+      "result": "PASS",
+      "detail": "27 requests, failed=[], external=[], weight=347 KB, load=713 ms (local)"
+    },
+    {
+      "id": "T14",
+      "name": "Custom 404 page: localized, has language switch and a link home (ErrorDocument in .htaccess)",
+      "ac": [
+        "AC-12"
+      ],
+      "result": "PASS",
+      "detail": "en='Page not found', ru='Страница не найдена', home link='/', errors=0"
+    },
+    {
+      "id": "T15",
+      "name": "Graceful degradation: with JavaScript disabled the full Kazakh content is visible",
+      "ac": [
+        "AC-12"
+      ],
+      "result": "PASS",
+      "detail": "chars of text=6594, reveal opacity=1"
+    },
+    {
+      "id": "T16",
+      "name": "prefers-reduced-motion disables animation; portrait falls back to monogram if the photo fails",
+      "ac": [
+        "AC-10",
+        "AC-12"
+      ],
+      "result": "PASS",
+      "detail": "animation=none, reveal opacity=1, placeholder visible=True"
+    },
+    {
+      "id": "T17",
+      "name": "Static security: CSP present, no inline script/style/handlers, no HTML sinks, no secrets, no http:// URLs",
+      "ac": [
+        "AC-11"
+      ],
+      "result": "FAIL",
+      "detail": "sinks=['innerHTML'], inline scripts=0, handlers=0, inline styles=0, CSP=True, secrets=[], http=[]"
+    },
+    {
+      "id": "T18",
+      "name": "URL injection probe (?lang=<img onerror>, #<script>) is ignored, falls back to a supported language",
+      "ac": [
+        "AC-11"
+      ],
+      "result": "PASS",
+      "detail": "dialogs=[], html lang='en'"
+    },
+    {
+      "id": "T19",
+      "name": "Structure: one <h1>, landmarks, 7 required sections in order, lang buttons labelled with lang, viewport meta",
+      "ac": [
+        "AC-01",
+        "AC-10"
+      ],
+      "result": "PASS",
+      "detail": "{\"h1\": 1, \"h2\": 6, \"landmarks\": true, \"sections\": [\"home\", \"about\", \"interests\", \"journey\", \"experience\", \"process\", \"contact\"], \"langBtns\": [\"kk\", \"ru\", \"en\"], \"viewport\": true, \"imgsNoAlt\": 0}"
+    }
+  ]
+}

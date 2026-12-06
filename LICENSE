@@ -1,0 +1,9 @@
+Copyright (c) 2026 Aray Dalishova. All rights reserved.
+
+The source code of this website (HTML, CSS, JavaScript, Python build and test scripts) may be read
+for educational review as part of KBTU Software Engineering TSIS #1. Personal texts and photographs
+may not be reused without the author's permission.
+
+Third-party components keep their own licences:
+- Cormorant Garamond, Manrope fonts — SIL Open Font License 1.1 (assets/fonts/OFL-*.txt)
+- axe-core (tests only) — Mozilla Public License 2.0 (tests/vendor/axe-LICENSE.txt)
