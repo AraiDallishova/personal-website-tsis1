@@ -3,7 +3,7 @@
 Personal website built for **Software Engineering — TSIS #1** (KBTU, SITE, 2026) with a documented vibe-coding workflow.
 Three languages: **Kazakh (default), Russian, English**. Static site — HTML, CSS, vanilla JavaScript — hosted on InfinityFree over HTTPS.
 
-- Live site: `https://<your-subdomain>` *(add after deployment)*
+- Live site: https://araidalishova.free.nf
 - Author: Arai Dalishova, Information Systems, 2024–2028
 - AI assistant: Claude (Anthropic), model Claude Opus 5.5
 
@@ -59,7 +59,7 @@ python3 tests/run_tests.py             # run all tests (server must be running)
 ## Deployment (InfinityFree)
 
 Upload to `/htdocs` via File Manager or FTP: `index.html`, `404.html`, `.htaccess`, `css/`, `js/`, `assets/`.
-Do **not** upload `content/`, `src/`, `tools/`, `tests/`, `docs/`. Enable the free SSL certificate in the control panel, then open the `https://` address.
+Do **not** upload `content/`, `src/`, `tools/`, `tests/`, `docs/`. Free InfinityFree subdomains are protected automatically by a system-wide SSL certificate; open the `https://` address.
 
 ## Privacy
 
