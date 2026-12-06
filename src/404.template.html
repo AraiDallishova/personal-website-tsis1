@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title data-i18n="nf.title">{{nf.title}}</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <main id="main" class="nf">
+    <div>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 data-i18n="nf.title">{{nf.title}}</h1>
+      <p class="muted" data-i18n="nf.text">{{nf.text}}</p>
+      <p><a class="btn btn-primary" href="/" data-i18n="nf.back">{{nf.back}}</a></p>
+      <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="{{lang.label}}">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="true">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
