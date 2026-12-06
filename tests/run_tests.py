@@ -66,7 +66,7 @@ async def t01_load(browser, base):
         ok &= good
         out.append(f"{lang}: '{title}', console errors={len(errors)}")
         await ctx.close()
-    record("T01", "Page loads in every language with correct <title>, no console/CSP errors", ["AC-01", "AC-04"], ok, "; ".join(out))
+    record("T01", "Page loads in every language with correct <title>, no console/CSP errors", ["AC-01"], ok, "; ".join(out))
 
 
 async def t02_nav(browser, base):
@@ -361,7 +361,7 @@ async def t19_meta(browser, base):
     })""")
     expected = ["home", "about", "interests", "journey", "experience", "process", "contact"]
     ok = res["h1"] == 1 and res["landmarks"] and res["sections"] == expected and res["langBtns"] == list(LANGS) and res["viewport"] and res["imgsNoAlt"] == 0
-    record("T19", "Structure: one <h1>, landmarks, 7 required sections in order, lang buttons labelled with lang, viewport meta", ["AC-01", "AC-10"], ok, json.dumps(res, ensure_ascii=False))
+    record("T19", "Structure: one <h1>, landmarks, 7 required sections in order, lang buttons labelled with lang, viewport meta", ["AC-01", "AC-04"], ok, json.dumps(res, ensure_ascii=False))
     await ctx.close()
 
 
